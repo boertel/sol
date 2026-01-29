@@ -43,6 +43,10 @@ export const createClipboardStore = (root: IRootStore) => {
     },
     items: [] as PasteItem[],
     saveHistory: false,
+    pasteDirectly: true,
+    setPasteDirectly: (v: boolean) => {
+      store.pasteDirectly = v
+    },
     onFileCopied: (obj: { text: string; url: string; bundle: string | null }) => {
       let newItem: PasteItem = { id: +Date.now(), datetime: Date.now(), ...obj }
 
@@ -171,6 +175,7 @@ export const createClipboardStore = (root: IRootStore) => {
     if (state) {
       const parsedStore = JSON.parse(state)
       store.saveHistory = parsedStore.saveHistory
+      store.pasteDirectly = parsedStore.pasteDirectly ?? true
     }
 
     if (store.saveHistory) {

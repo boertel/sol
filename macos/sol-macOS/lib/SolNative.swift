@@ -292,6 +292,10 @@ class SolNative: RCTEventEmitter {
     ClipboardHelper.insertToFrontmostApp(content)
   }
 
+  @objc func copyToClipboard(_ content: String) {
+    ClipboardHelper.copyToClipboard(content)
+  }
+
   @objc func turnOnHorizontalArrowsListeners() {
     HotKeyManager.shared.catchHorizontalArrowsPress = true
   }

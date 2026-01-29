@@ -37,6 +37,7 @@ class SolNative extends NativeEventEmitter {
   moveFrontmostToPreviousSpace: () => void
   pasteToFrontmostApp: (content: string) => void
   insertToFrontmostApp: (content: string) => void
+  copyToClipboard: (content: string) => void
 
   turnOnHorizontalArrowsListeners: () => void
   turnOffHorizontalArrowsListeners: () => void
@@ -138,6 +139,7 @@ class SolNative extends NativeEventEmitter {
     this.moveFrontmostCenter = module.moveFrontmostCenter
     this.pasteToFrontmostApp = module.pasteToFrontmostApp
     this.insertToFrontmostApp = module.insertToFrontmostApp
+    this.copyToClipboard = module.copyToClipboard
     this.turnOnHorizontalArrowsListeners =
       module.turnOnHorizontalArrowsListeners
     this.turnOffHorizontalArrowsListeners =

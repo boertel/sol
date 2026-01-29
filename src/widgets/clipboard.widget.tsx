@@ -142,9 +142,8 @@ export const ClipboardWidget: FC<Props> = observer(() => {
         <Text className="text-xs darker-text mr-1">Delete Item</Text>
         <Key symbol={'⌫'} />
         <View className="mx-2" />
-        <Text
-          className={'text-xs mr-1'}>
-          Paste
+        <Text className={'text-xs mr-1'}>
+          {store.clipboard.pasteDirectly ? 'Paste' : 'Copy'}
         </Text>
         <Key symbol={'⏎'} primary />
       </View>

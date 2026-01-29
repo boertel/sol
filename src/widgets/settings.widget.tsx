@@ -2,6 +2,7 @@ import { observer } from 'mobx-react-lite'
 import { FC, useState } from 'react'
 import { View } from 'react-native'
 import { About } from './settings/about'
+import { Clipboard } from './settings/clipboard'
 import { General } from './settings/general'
 import { Items } from './settings/items'
 import { Sidebar } from './settings/sidebar'
@@ -10,7 +11,7 @@ import { Scripts } from './settings/scripts'
 import { useStore } from 'store'
 import { KeyboardShortcutRecorderView } from 'components/KeyboardShortcutRecorderView'
 
-type ITEM = 'ABOUT' | 'GENERAL' | 'TRANSLATE' | 'ITEMS' | 'SCRIPTS'
+type ITEM = 'ABOUT' | 'GENERAL' | 'TRANSLATE' | 'ITEMS' | 'SCRIPTS' | 'CLIPBOARD'
 
 export const SettingsWidget: FC = observer(() => {
   const store = useStore()
@@ -21,6 +22,7 @@ export const SettingsWidget: FC = observer(() => {
       <Sidebar setSelected={setSelected as any} selected={selected} />
       <View className="flex-1 h-full bg-neutral-100 dark:bg-neutral-800">
         {selected === 'GENERAL' && <General />}
+        {selected === 'CLIPBOARD' && <Clipboard />}
         {selected === 'ABOUT' && <About />}
         {selected === 'ITEMS' && <Items />}
         {selected === 'TRANSLATE' && <Translate />}

@@ -76,4 +76,14 @@ class ClipboardHelper {
       event2?.post(tap: CGEventTapLocation.cghidEventTap)
     }
   }
+
+  static func copyToClipboard(_ content: String) {
+    DispatchQueue.main.async {
+      PanelManager.shared.hideWindow()
+
+      let pasteboard = NSPasteboard.general
+      pasteboard.declareTypes([.string], owner: nil)
+      pasteboard.setString(content, forType: .string)
+    }
+  }
 }

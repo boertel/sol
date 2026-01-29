@@ -166,7 +166,11 @@ export const createKeystrokeStore = (root: IRootStore) => {
                   }
                   solNative.hideWindow()
                 } else {
-                  solNative.pasteToFrontmostApp(entry.text)
+                  if (root.clipboard.pasteDirectly) {
+                    solNative.pasteToFrontmostApp(entry.text)
+                  } else {
+                    solNative.copyToClipboard(entry.text)
+                  }
                 }
               }
 

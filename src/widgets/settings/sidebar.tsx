@@ -1,4 +1,4 @@
-import { Assets } from 'assets'
+import { Assets, Icons } from 'assets'
 import { BackButton } from 'components/BackButton'
 import { SelectableButton } from 'components/SelectableButton'
 import { View } from 'react-native'
@@ -25,6 +25,12 @@ export const Sidebar = ({
         selected={selected === 'GENERAL'}
         onPress={() => setSelected('GENERAL')}
         title="General"
+      />
+      <SelectableButton
+        icon={Icons.Page}
+        selected={selected === 'CLIPBOARD'}
+        onPress={() => setSelected('CLIPBOARD')}
+        title="Clipboard"
       />
       <SelectableButton
         icon={Assets.translate}
